@@ -22,15 +22,15 @@ public interface ResenaDao {
     @Delete
     void borrar(Resena resena); //borrar reseña
 
-    @Query("SELECT * FROM resenas ORDER BY fechaVista DESC") //mostrar todas las reseñas
-    List<Resena> obtenerDiario();
+    @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId ORDER BY fechaVista DESC")
+    List<Resena> obtenerDiario(int usuarioId);
 
-    @Query("SELECT * FROM resenas WHERE favorita = 1") //mostrar las reseñas en las que se ha marcado favorita
-    List<Resena> obtenerFavoritas();
+    @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId AND favorita = 1")
+    List<Resena> obtenerFavoritas(int usuarioId);
 
-    @Query("SELECT COUNT(*) FROM resenas") //contar reseñas
-    int contar();
+    @Query("SELECT COUNT(*) FROM resenas WHERE usuarioId = :usuarioId")
+    int contarDeUsuario(int usuarioId);
 
-    @Query("SELECT AVG(estrellas) FROM resenas") //hacer la media de las reseñas para las estadisticas
-    float notaMedia();
+    @Query("SELECT AVG(estrellas) FROM resenas WHERE usuarioId = :usuarioId")
+    float notaMedia(int usuarioId);
 }

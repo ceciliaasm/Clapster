@@ -12,7 +12,7 @@ import com.example.clapster.data.entity.Pelicula;
 public interface PeliculaDao { //esto es para las consultas a la base de datos
 
     @Insert
-    void insertar(Pelicula pelicula); //añadir pelicula
+    long insertar(Pelicula pelicula); //añadir pelicula
 
     @Insert
     void insertarTodas(List<Pelicula> peliculas); //añadir varias peliculas

@@ -6,16 +6,26 @@ import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "resenas",
-        foreignKeys = @ForeignKey(entity = Pelicula.class, //relacion con pelicula con una foreign key
-                parentColumns = "id",//id debe ser un id de pelicula
-                childColumns = "peliculaId",
-                onDelete = ForeignKey.CASCADE),
-        indices = @Index("peliculaId"))
-public class Resena {
+        foreignKeys = {
+                @ForeignKey(entity = Usuario.class,
+                        parentColumns = "id",
+                        childColumns = "usuarioId",
+                        onDelete = ForeignKey.CASCADE),
+                @ForeignKey(entity = Pelicula.class,
+                        parentColumns = "id",
+                        childColumns = "peliculaId",
+                        onDelete = ForeignKey.CASCADE)
+        },
+        indices = {
+                @Index("usuarioId"),
+                @Index("peliculaId")
+        })
+public class Resena { //clase reseña
 
     @PrimaryKey(autoGenerate = true)
     public int id;
 
+    public int usuarioId;
     public int peliculaId;
     public float estrellas;
     public String texto;

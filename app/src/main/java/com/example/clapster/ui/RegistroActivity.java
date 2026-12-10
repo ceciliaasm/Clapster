@@ -1,0 +1,82 @@
+package com.example.clapster.ui;
+
+import android.os.Bundle;
+import android.util.Patterns;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AppCompatActivity;
+import com.example.clapster.R;
+import com.example.clapster.data.dao.UsuarioDao;
+import com.example.clapster.data.db.AppDatabase;
+import com.example.clapster.data.entity.Usuario;
+import com.example.clapster.util.Seguridad;
+
+import java.util.concurrent.Executors;
+
+public class RegistroActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_registro);
+
+        EditText etUsuario = findViewById(R.id.etUsuario); //textos a rellenar
+        EditText etCorreo = findViewById(R.id.etCorreo);
+        EditText etContrasena = findViewById(R.id.etContrasena);
+        Button btnRegistrar = findViewById(R.id.btnRegistrar);
+
+        btnRegistrar.setOnClickListener(v -> { //botón de registrar
+            String usuario = etUsuario.getText().toString().trim();
+            String correo = etCorreo.getText().toString().trim();
+            String contrasena = etContrasena.getText().toString();
+
+            //si algún campo está vacío
+            if (usuario.isEmpty() || correo.isEmpty() || contrasena.isEmpty()) {
+                mostrar("Rellena todos los campos");
+                return;
+            }
+            if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
+                mostrar("El correo no es válido");
+                return;
+            }
+            //contraseña de menos de 6 caracteres
+            if (contrasena.length() < 6) {
+                mostrar("La contraseña debe tener al menos 6 caracteres");
+                return;
+            }
+
+            Executors.newSingleThreadExecutor().execute(() -> {
+                UsuarioDao dao = AppDatabase.getInstance(this).usuarioDao();
+
+                if (dao.buscarPorNombre(usuario) != null) {
+                    runOnUiThread(() -> mostrar("Ese nombre de usuario ya existe"));
+                    return;
+                }
+                //si ya se ha registrado con ese correo
+                if (dao.buscarPorCorreo(correo) != null) {
+                    runOnUiThread(() -> mostrar("Ese correo ya está registrado"));
+                    return;
+                }
+                //se crea el nuevo usuario
+                Usuario u = new Usuario();
+                u.nombreUsuario = usuario;
+                u.correo = correo;
+                u.contrasena = Seguridad.cifrar(contrasena);
+                u.usuarioFp = "";
+                u.bio = "";
+                u.web = "";
+                dao.insertar(u);
+
+                runOnUiThread(() -> {
+                    mostrar("Cuenta creada");
+                    finish();
+                });
+            });
+        });
+    }
+
+    private void mostrar(String mensaje) {
+        Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
+    }
+}

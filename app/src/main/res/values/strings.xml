@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Clapster</string>
+    <string name="clapster">Clapster</string>
+    <string name="watch_rate_remember">Watch. Rate. Remember.</string>
+    <string name="registrate">REGISTRATE</string>
+    <string name="inicia_sesi_n">INICIA SESIÓN</string>
 </resources>

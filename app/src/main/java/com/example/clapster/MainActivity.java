@@ -1,6 +1,7 @@
 package com.example.clapster;
 
 //imports  de las clases
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -10,6 +11,8 @@ import com.example.clapster.data.db.AppDatabase;
 import com.example.clapster.data.db.DatosPrueba;
 import com.example.clapster.data.entity.Genero;
 import com.example.clapster.data.entity.Pelicula;
+import com.example.clapster.ui.InicioActivity;
+import com.example.clapster.ui.RegistroActivity;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -41,5 +44,6 @@ public class MainActivity extends AppCompatActivity {
 
             runOnUiThread(() -> tvPeliculas.setText(texto.toString())); //se ejecuta en hilo principal
         });
+        startActivity(new Intent(this, InicioActivity.class));
     }
 }

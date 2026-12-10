@@ -24,4 +24,7 @@ public interface UsuarioDao {
 
     @Query("SELECT * FROM usuarios WHERE id = :id")
     Usuario obtenerPorId(int id);
+
+    @Query("SELECT * FROM usuarios WHERE correo = :correo LIMIT 1")
+    Usuario buscarPorCorreo(String correo);
 }

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/ivPortadaFicha"
+            android:layout_width="match_parent"
+            android:layout_height="360dp"
+            android:background="@color/texto2"
+            android:contentDescription="Portada"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:id="@+id/tvTituloFicha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/bebasneueregular"
+            android:textColor="@color/colorPrincipal"
+            android:textSize="34sp" />
+
+        <TextView
+            android:id="@+id/tvDatosFicha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/dmsans_bold"
+            android:textColor="@color/texto1"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvGenerosFicha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/dmsans_bold"
+            android:textColor="@color/colorPrincipal"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvSinopsisFicha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textColor="@color/texto1"
+            android:textSize="16sp" />
+    </LinearLayout>
+</ScrollView>

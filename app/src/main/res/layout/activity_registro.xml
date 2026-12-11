@@ -1,43 +1,117 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:text="Crear cuenta"
-        android:textSize="24sp" />
-
-    <EditText
-        android:id="@+id/etUsuario"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Usuario"
-        android:inputType="text" />
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:paddingVertical="40dp">
 
-    <EditText
-        android:id="@+id/etCorreo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Correo"
-        android:inputType="textEmailAddress" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="32dp"
+            android:fontFamily="@font/bebasneueregular"
+            android:text="@string/clapster"
+            android:textColor="@color/colorPrincipal"
+            android:textSize="53sp" />
 
-    <EditText
-        android:id="@+id/etContrasena"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Contraseña"
-        android:inputType="textPassword" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="@font/dmsans_bold"
+            android:text="@string/nombre_de_usuario"
+            android:textColor="@color/texto1"
+            android:textSize="16sp" />
 
-    <Button
-        android:id="@+id/btnRegistrar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Registrarme" />
-</LinearLayout>
+        <EditText
+            android:id="@+id/etUsuario"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@color/texto1"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/background"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="@font/dmsans_bold"
+            android:text="Correo electrónico"
+            android:textColor="@color/texto1"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@color/texto1"
+            android:inputType="textEmailAddress"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/background"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="@font/dmsans_bold"
+            android:text="Contraseña"
+            android:textColor="@color/texto1"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etContrasena"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@color/texto1"
+            android:inputType="textPassword"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/background"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="@font/dmsans_bold"
+            android:text="Repite la contraseña"
+            android:textColor="@color/texto1"
+            android:textSize="16sp" />
+
+        <EditText
+            android:id="@+id/etRepiteContrasena"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@color/texto1"
+            android:inputType="textPassword"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/background"
+            android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnRegistrar"
+            android:layout_width="209dp"
+            android:layout_height="60dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="40dp"
+            android:backgroundTint="@color/colorPrincipal"
+            android:fontFamily="@font/dmsans_bold"
+            android:text="Crear cuenta"
+            android:textColor="@color/background"
+            android:textSize="21sp" />
+    </LinearLayout>
+</ScrollView>

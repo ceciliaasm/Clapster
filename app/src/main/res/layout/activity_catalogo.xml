@@ -2,22 +2,26 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
     android:fitsSystemWindows="true">
 
     <TextView
-        android:textAlignment="center"
         android:id="@+id/tvLogo"
-        android:layout_width="148dp"
-        android:layout_height="45dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:layout_marginTop="12dp"
+        android:layout_marginEnd="125dp"
         android:fontFamily="@font/bebasneueregular"
-        android:text="CLAPSTER"
+        android:text="@string/clapster"
         android:textColor="@color/colorPrincipal"
-        android:textSize="28sp"
+        android:textSize="53sp"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toEndOf="@+id/barraInferior"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 

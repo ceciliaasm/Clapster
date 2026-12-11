@@ -1,5 +1,6 @@
 package com.example.clapster.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -24,12 +25,14 @@ public class RegistroActivity extends AppCompatActivity {
         EditText etUsuario = findViewById(R.id.etUsuario); //textos a rellenar
         EditText etCorreo = findViewById(R.id.etCorreo);
         EditText etContrasena = findViewById(R.id.etContrasena);
+        EditText etRepiteContrasena = findViewById(R.id.etRepiteContrasena);
         Button btnRegistrar = findViewById(R.id.btnRegistrar);
 
         btnRegistrar.setOnClickListener(v -> { //botón de registrar
             String usuario = etUsuario.getText().toString().trim();
             String correo = etCorreo.getText().toString().trim();
             String contrasena = etContrasena.getText().toString();
+            String repite = etRepiteContrasena.getText().toString();
 
             //si algún campo está vacío
             if (usuario.isEmpty() || correo.isEmpty() || contrasena.isEmpty()) {
@@ -43,6 +46,10 @@ public class RegistroActivity extends AppCompatActivity {
             //contraseña de menos de 6 caracteres
             if (contrasena.length() < 6) {
                 mostrar("La contraseña debe tener al menos 6 caracteres");
+                return;
+            }
+            if (!contrasena.equals(repite)) {
+                mostrar("Las contraseñas no coinciden");
                 return;
             }
 
@@ -72,7 +79,14 @@ public class RegistroActivity extends AppCompatActivity {
                     mostrar("Cuenta creada");
                     finish();
                 });
+                runOnUiThread(() -> {
+                    Intent intent = new Intent(this, CatalogoActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                });
             });
+
         });
     }
 

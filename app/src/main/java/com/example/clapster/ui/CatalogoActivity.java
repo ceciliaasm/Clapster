@@ -1,6 +1,7 @@
 package com.example.clapster.ui;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,8 +45,11 @@ public class CatalogoActivity extends AppCompatActivity {
             DatosPrueba.cargarSiVacia(db);
             List<Pelicula> peliculas = db.peliculaDao().obtenerTodas();
 
-            runOnUiThread(() -> rv.setAdapter(new PeliculaAdapter(peliculas,
-                    p -> Toast.makeText(this, p.titulo, Toast.LENGTH_SHORT).show())));
+            runOnUiThread(() -> rv.setAdapter(new PeliculaAdapter(peliculas, p -> {
+                Intent intent = new Intent(this, FichaActivity.class);
+                intent.putExtra("peliculaId", p.id);
+                startActivity(intent);
+            })));
         });
     }
-}
+    }

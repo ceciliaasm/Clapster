@@ -44,6 +44,6 @@ public class MainActivity extends AppCompatActivity {
 
             runOnUiThread(() -> tvPeliculas.setText(texto.toString())); //se ejecuta en hilo principal
         });
-        startActivity(new Intent(this, InicioActivity.class));
+        startActivity(new Intent(this, InicioActivity.class)); //hay que cambiar unas cosas asi q por ahora se empieza asi
     }
 }

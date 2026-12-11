@@ -16,20 +16,19 @@ public class DatosPrueba {
         long comedia = genero(db, "Comedia");
         long romance = genero(db, "Romance");
 
-        long parasitos = pelicula(db, "Parásitos",
-                "Una familia humilde se infiltra poco a poco en la vida de una familia rica.",
-                132, "2019-05-30", "Bong Joon-ho");
-        asignar(db, parasitos, drama, thriller, comedia);
+        long juegoshambre = pelicula(db, "Los juegos del hambre",
+                "En Panem, Katniss Everdeen se ofrece voluntaria para participar en unos juegos a muerte televisados, donde deberá luchar por sobrevivir.",
+                143, "2012-04-12", "Gary Ross", "juegoshambre");
+        asignar(db, juegoshambre, thriller, ciencia);
 
-        long blade = pelicula(db, "Blade Runner",
-                "Un cazador de androides persigue a unos replicantes fugados en una ciudad futurista.",
-                117, "1982-06-25", "Ridley Scott");
+        long blade = pelicula(db, "Turning Red",
+"La adolescente Mei, de 13 años, se convierte en un panda rojo gigante cada vez que se pone muy nerviosa.",117, "2022-03-11", "Domee Shi","turningred");
         asignar(db, blade, ciencia, thriller);
 
-        long amelie = pelicula(db, "Amélie",
-                "Una joven parisina decide mejorar en secreto la vida de quienes la rodean.",
-                122, "2001-04-25", "Jean-Pierre Jeunet");
-        asignar(db, amelie, comedia, romance);
+        long PWMV = pelicula(db, "Gente que conocemos en vacaciones",
+                "Poppy y Alex, dos mejores amigos con personalidades opuestas, comienzan a descubrir que su amistad de años podría convertirse en amor.",
+                117, "2026-01-09", "Brett Haley", "pwmv");
+        asignar(db, PWMV, comedia, romance);
     }
 
     private static long genero(AppDatabase db, String nombre) {
@@ -38,17 +37,7 @@ public class DatosPrueba {
         return db.generoDao().insertar(g);
     }
 
-    private static long pelicula(AppDatabase db, String titulo, String sinopsis,
-                                 int duracion, String fechaEstreno, String director) {
-        Pelicula p = new Pelicula();
-        p.titulo = titulo;
-        p.sinopsis = sinopsis;
-        p.portada = "";
-        p.duracion = duracion;
-        p.fechaEstreno = fechaEstreno;
-        p.director = director;
-        return db.peliculaDao().insertar(p);
-    }
+
 
     private static void asignar(AppDatabase db, long peliculaId, long... generos) {
         for (long generoId : generos) {
@@ -57,5 +46,17 @@ public class DatosPrueba {
             pg.generoId = (int) generoId;
             db.peliculaGeneroDao().insertar(pg);
         }
+    }
+    private static long pelicula(AppDatabase db, String titulo, String sinopsis,
+                                 int duracion, String fechaEstreno, String director,
+                                 String portada) {
+        Pelicula p = new Pelicula();
+        p.titulo = titulo;
+        p.sinopsis = sinopsis;
+        p.portada = portada;
+        p.duracion = duracion;
+        p.fechaEstreno = fechaEstreno;
+        p.director = director;
+        return db.peliculaDao().insertar(p);
     }
 }

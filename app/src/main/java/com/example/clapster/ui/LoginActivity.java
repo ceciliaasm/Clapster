@@ -24,32 +24,32 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        EditText etUsuario = findViewById(R.id.etUsuario);
+        EditText etUsuario = findViewById(R.id.etUsuario); //definimos los campos
         EditText etContrasena = findViewById(R.id.etContrasena);
         Button btnEntrar = findViewById(R.id.btnEntrar);
 
-        btnEntrar.setOnClickListener(v -> {
-            String usuario = etUsuario.getText().toString().trim();
+        btnEntrar.setOnClickListener(v -> { //cuando se de a entrar
+            String usuario = etUsuario.getText().toString().trim(); //pilla usuario y contraseña
             String contrasena = etContrasena.getText().toString();
 
-            if (usuario.isEmpty() || contrasena.isEmpty()) {
+            if (usuario.isEmpty() || contrasena.isEmpty()) { //si alguno esta vacío
                 mostrar("Rellena todos los campos");
                 return;
             }
 
-            Executors.newSingleThreadExecutor().execute(() -> {
-                Usuario u = AppDatabase.getInstance(this)
+            Executors.newSingleThreadExecutor().execute(() -> { //le pedimos a un hilo
+                Usuario u = AppDatabase.getInstance(this) //buscar al usuario
                         .usuarioDao().buscarPorNombre(usuario);
 
-                if (u == null || !Seguridad.coincide(contrasena, u.contrasena)) {
+                if (u == null || !Seguridad.coincide(contrasena, u.contrasena)) { //sino coincide la contraseña o el usuario
                     runOnUiThread(() -> mostrar("Usuario o contraseña incorrectos"));
                     return;
                 }
 
-                Sesion.iniciar(this, u.id);
+                Sesion.iniciar(this, u.id); //inicia sesión
 
                 runOnUiThread(() -> {
-                    Intent intent = new Intent(this, MainActivity.class);
+                    Intent intent = new Intent(this, CatalogoActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                             | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);

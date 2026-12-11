@@ -22,7 +22,7 @@ public class InicioActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         if (Sesion.haySesion(this)) { //si hay sesión
-            startActivity(new Intent(this, MainActivity.class));
+            startActivity(new Intent(this, CatalogoActivity.class));
             finish();
             return;
         }

@@ -36,7 +36,8 @@ public class CatalogoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_catalogo);
-
+        findViewById(R.id.navAnadir).setOnClickListener(v ->
+                startActivity(new Intent(this, BuscarActivity.class)));
         RecyclerView rv = findViewById(R.id.rvPeliculas);
         rv.setLayoutManager(new GridLayoutManager(this, 3));
 

@@ -25,6 +25,9 @@ public interface ResenaDao {
     @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId ORDER BY fechaVista DESC")
     List<Resena> obtenerDiario(int usuarioId);
 
+    @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId AND peliculaId = :peliculaId LIMIT 1")
+    Resena buscar(int usuarioId, int peliculaId);
+
     @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId AND favorita = 1")
     List<Resena> obtenerFavoritas(int usuarioId);
 

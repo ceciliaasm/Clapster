@@ -21,8 +21,8 @@ public class RegistroActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registro);
-
-        EditText etUsuario = findViewById(R.id.etUsuario); //textos a rellenar
+//definimos lo del xml
+        EditText etUsuario = findViewById(R.id.etUsuario);
         EditText etCorreo = findViewById(R.id.etCorreo);
         EditText etContrasena = findViewById(R.id.etContrasena);
         EditText etRepiteContrasena = findViewById(R.id.etRepiteContrasena);
@@ -53,11 +53,11 @@ public class RegistroActivity extends AppCompatActivity {
                 return;
             }
 
-            Executors.newSingleThreadExecutor().execute(() -> {
-                UsuarioDao dao = AppDatabase.getInstance(this).usuarioDao();
+            Executors.newSingleThreadExecutor().execute(() -> { //hilo
+                UsuarioDao dao = AppDatabase.getInstance(this).usuarioDao(); //buscamos el usuario
 
                 if (dao.buscarPorNombre(usuario) != null) {
-                    runOnUiThread(() -> mostrar("Ese nombre de usuario ya existe"));
+                    runOnUiThread(() -> mostrar("Ese nombre de usuario ya existe")); //si ya existe se avisa
                     return;
                 }
                 //si ya se ha registrado con ese correo

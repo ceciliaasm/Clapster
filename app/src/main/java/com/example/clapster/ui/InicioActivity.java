@@ -10,7 +10,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.clapster.MainActivity;
 import com.example.clapster.R;
 import com.example.clapster.util.Sesion;
 
@@ -37,7 +36,7 @@ public class InicioActivity extends AppCompatActivity {
 
         Button btnIrLogin = findViewById(R.id.btnIrLogin); //definimos los botones
         Button btnIrRegistro = findViewById(R.id.btnIrRegistro);
-
+//dependiendo de cual se puse lleva al login o al registro
         btnIrLogin.setOnClickListener(v ->
                 startActivity(new Intent(this, LoginActivity.class)));
         btnIrRegistro.setOnClickListener(v ->

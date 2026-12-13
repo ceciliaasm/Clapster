@@ -37,14 +37,14 @@ public class ResultadoAdapter
 
     @NonNull
     @Override
-    public ResultadoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public ResultadoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) { //crea la vista
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_resultado, parent, false);
         return new ResultadoViewHolder(vista);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ResultadoViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull ResultadoViewHolder holder, int position) { //rellena la vista
         Pelicula p = peliculas.get(position);
         Context context = holder.itemView.getContext();
 
@@ -69,7 +69,7 @@ public class ResultadoAdapter
     @Override
     public int getItemCount() {
         return peliculas.size();
-    }
+    } //devuelve el tamaño de la lista
 
     static class ResultadoViewHolder extends RecyclerView.ViewHolder {
         final ImageView ivPortada;

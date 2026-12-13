@@ -36,20 +36,30 @@ public class CatalogoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_catalogo);
+        //buscamos cada botón y definimos donde debe ir
         findViewById(R.id.navAnadir).setOnClickListener(v ->
                 startActivity(new Intent(this, BuscarActivity.class)));
+        findViewById(R.id.navPerfil).setOnClickListener(v ->
+                startActivity(new Intent(this, PerfilActivity.class)));
+        findViewById(R.id.navBuscar).setOnClickListener(v ->
+                startActivity(new Intent(this, BuscarActivity.class)));
+        findViewById(R.id.navCatalogo).setOnClickListener(v ->
+                Toast.makeText(this, "Próximamente", Toast.LENGTH_SHORT).show());
+        findViewById(R.id.navActividad).setOnClickListener(v ->
+                Toast.makeText(this, "Próximamente", Toast.LENGTH_SHORT).show());
+        //Recycler sirve para listas largas
         RecyclerView rv = findViewById(R.id.rvPeliculas);
-        rv.setLayoutManager(new GridLayoutManager(this, 3));
-
-        Executors.newSingleThreadExecutor().execute(() -> {
-            AppDatabase db = AppDatabase.getInstance(this);
+        rv.setLayoutManager(new GridLayoutManager(this, 3)); //va de 3 en 3
+        Executors.newSingleThreadExecutor().execute(() -> { //llamamos a un hilo
+            AppDatabase db = AppDatabase.getInstance(this); //llamamos a la base de datos
             DatosPrueba.cargarSiVacia(db);
-            List<Pelicula> peliculas = db.peliculaDao().obtenerTodas();
+            List<Pelicula> peliculas = db.peliculaDao().obtenerTodas(); //muestra todas las peli
 
-            runOnUiThread(() -> rv.setAdapter(new PeliculaAdapter(peliculas, p -> {
-                Intent intent = new Intent(this, FichaActivity.class);
-                intent.putExtra("peliculaId", p.id);
-                startActivity(intent);
+            //ejecutamos en el hilo principal
+            runOnUiThread(() -> rv.setAdapter(new PeliculaAdapter(peliculas, p -> { //adapter para mostrar las películas
+                Intent intent = new Intent(this, FichaActivity.class); //intent para ir a la ficha
+                intent.putExtra("peliculaId", p.id); //pasamos el id
+                startActivity(intent); //se inicia
             })));
         });
     }

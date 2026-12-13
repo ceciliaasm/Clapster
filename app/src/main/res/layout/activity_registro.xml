@@ -22,6 +22,7 @@
             android:text="@string/clapster"
             android:textColor="@color/colorPrincipal"
             android:textSize="53sp" />
+        <!-- Usuario -->
 
         <TextView
             android:layout_width="wrap_content"
@@ -34,6 +35,8 @@
 
         <EditText
             android:id="@+id/etUsuario"
+            android:labelFor="@id/etUsuario"
+            android:text="@string/nombre_de_usuario"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -41,6 +44,7 @@
             android:paddingHorizontal="12dp"
             android:textColor="@color/background"
             android:textSize="18sp" />
+        <!-- Correon eléctronico -->
 
         <TextView
             android:layout_width="wrap_content"
@@ -54,6 +58,8 @@
 
         <EditText
             android:id="@+id/etCorreo"
+            android:labelFor="@id/etCorreo"
+            android:text="Correo electrónico"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -61,6 +67,7 @@
             android:paddingHorizontal="12dp"
             android:textColor="@color/background"
             android:textSize="18sp" />
+        <!-- Contraseña -->
 
         <TextView
             android:layout_width="wrap_content"
@@ -74,6 +81,8 @@
 
         <EditText
             android:id="@+id/etContrasena"
+            android:labelFor="@id/etContrasena"
+            android:text="Contraseña"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -81,6 +90,7 @@
             android:paddingHorizontal="12dp"
             android:textColor="@color/background"
             android:textSize="18sp" />
+        <!-- Repetir contraseña -->
 
         <TextView
             android:layout_width="wrap_content"
@@ -94,6 +104,8 @@
 
         <EditText
             android:id="@+id/etRepiteContrasena"
+            android:labelFor="@id/etRepiteContrasena"
+            android:text="Repite la contraseña"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -101,6 +113,7 @@
             android:paddingHorizontal="12dp"
             android:textColor="@color/background"
             android:textSize="18sp" />
+        <!-- Botón de registro -->
 
         <Button
             android:id="@+id/btnRegistrar"

@@ -23,13 +23,13 @@ public interface ResenaDao {
     void borrar(Resena resena); //borrar reseña
 
     @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId ORDER BY fechaVista DESC")
-    List<Resena> obtenerDiario(int usuarioId);
+    List<Resena> obtenerDiario(int usuarioId); //funcióón para el diario (próximamente)
 
     @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId AND peliculaId = :peliculaId LIMIT 1")
     Resena buscar(int usuarioId, int peliculaId);
 
     @Query("SELECT * FROM resenas WHERE usuarioId = :usuarioId AND favorita = 1")
-    List<Resena> obtenerFavoritas(int usuarioId);
+    List<Resena> obtenerFavoritas(int usuarioId); //funcióón para añadir a favoritos (próximamente)
 
     @Query("SELECT COUNT(*) FROM resenas WHERE usuarioId = :usuarioId")
     int contarDeUsuario(int usuarioId);

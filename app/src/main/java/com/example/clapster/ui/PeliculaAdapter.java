@@ -17,7 +17,7 @@ public class PeliculaAdapter
         extends RecyclerView.Adapter<PeliculaAdapter.PeliculaViewHolder> {
 /**
  * Esta clase sirve para mostrar las películas*/
-    public interface OnPeliculaClick {
+    public interface OnPeliculaClick { //interfaz para pulsar en una película y ver su ficha
         void alPulsar(Pelicula pelicula);
     }
 
@@ -29,27 +29,27 @@ public class PeliculaAdapter
         this.listener = listener;
     }
 
-    public void actualizar(List<Pelicula> nuevas) {
+    public void actualizar(List<Pelicula> nuevas) { //se usará en próximas actualizaciones
         this.peliculas = nuevas;
         notifyDataSetChanged();
     }
 
     @NonNull
     @Override
-    public PeliculaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public PeliculaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) { //crea elemento visual
         View vista = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_pelicula, parent, false);
         return new PeliculaViewHolder(vista);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull PeliculaViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull PeliculaViewHolder holder, int position) { //rellena los datos
         Pelicula p = peliculas.get(position);
-        Context context = holder.itemView.getContext();
+        Context context = holder.itemView.getContext(); //se obtiene el contexto
 
         int idImagen = context.getResources()
-                .getIdentifier(p.portada, "drawable", context.getPackageName());
-        if (idImagen != 0) {
+                .getIdentifier(p.portada, "drawable", context.getPackageName()); //se obtiene la imagen
+        if (idImagen != 0) { //si hay se guarda para mostrar
             holder.ivPortada.setImageResource(idImagen);
         } else {
             holder.ivPortada.setImageDrawable(null);
@@ -62,14 +62,14 @@ public class PeliculaAdapter
     @Override
     public int getItemCount() {
         return peliculas.size();
-    }
+    } //tamaño de la lista
 
-    static class PeliculaViewHolder extends RecyclerView.ViewHolder {
+    static class PeliculaViewHolder extends RecyclerView.ViewHolder { //guarda los datos de la película
         final ImageView ivPortada;
 
         PeliculaViewHolder(@NonNull View itemView) {
             super(itemView);
-            ivPortada = itemView.findViewById(R.id.ivPortada);
+            ivPortada = itemView.findViewById(R.id.ivPortada); //define que sea la portada
         }
     }
 }

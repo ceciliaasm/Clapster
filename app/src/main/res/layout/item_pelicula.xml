@@ -12,7 +12,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-
+<!-- Portadas para el catalogo -->
         <ImageView
             android:id="@+id/ivPortada"
             android:layout_width="0dp"

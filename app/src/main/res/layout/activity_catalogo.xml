@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/background"
     android:fitsSystemWindows="true">
-
+<!--Título -->
     <TextView
         android:id="@+id/tvLogo"
         android:layout_width="wrap_content"
@@ -24,7 +24,7 @@
         app:layout_constraintStart_toEndOf="@+id/barraInferior"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
+    <!--Layout que contendrá el resto de los elementos-->
     <LinearLayout
         android:id="@+id/pestanas"
         android:layout_width="0dp"
@@ -46,9 +46,9 @@
             android:textColor="@color/colorPrincipal"
             android:textSize="14sp" />
 
-        <!-- Repetir con el TextView para Reseñas, Listas y Revista con su propio id y el color @color/texto2 -->
+        <!-- Repetir con el TextView para Reseñas, Listas y Revista con su propio id y el color @color/texto2 (próximamente) -->
     </LinearLayout>
-
+<!-- Subtítulo -->
     <TextView
         android:id="@+id/tvSubtitulo"
         android:layout_width="wrap_content"
@@ -61,6 +61,7 @@
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/pestanas" />
+    <!-- Lista de películas -->
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPeliculas"
@@ -72,7 +73,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvSubtitulo" />
-
+    <!--Barra inferior -->
     <include
         android:id="@+id/barraInferior"
         layout="@layout/barra_inferior"

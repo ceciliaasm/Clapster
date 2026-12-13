@@ -6,7 +6,7 @@
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="12dp">
-
+<!-- es para la búsqueda, coloca cada pelicula con su portada, año, titulo y director -->
     <androidx.cardview.widget.CardView
         android:layout_width="48dp"
         android:layout_height="72dp"

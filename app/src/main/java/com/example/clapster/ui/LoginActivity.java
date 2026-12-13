@@ -8,7 +8,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.clapster.MainActivity;
 import com.example.clapster.R;
 import com.example.clapster.data.db.AppDatabase;
 import com.example.clapster.data.entity.Usuario;
@@ -48,8 +47,8 @@ public class LoginActivity extends AppCompatActivity {
 
                 Sesion.iniciar(this, u.id); //inicia sesión
 
-                runOnUiThread(() -> {
-                    Intent intent = new Intent(this, CatalogoActivity.class);
+                runOnUiThread(() -> { //hilo principal
+                    Intent intent = new Intent(this, CatalogoActivity.class); //abre el catalogo
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                             | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
@@ -58,7 +57,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    private void mostrar(String mensaje) {
+    private void mostrar(String mensaje) { //se muestra creado
         Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
     }
 }

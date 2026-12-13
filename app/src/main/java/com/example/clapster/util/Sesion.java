@@ -6,7 +6,7 @@ public class Sesion {
     private static final String ARCHIVO = "sesion";
     private static final String CLAVE_USUARIO = "usuarioId";
 
-    public static void iniciar(Context context, int usuarioId) {
+    public static void iniciar(Context context, int usuarioId) { //iniciar sesión
         context.getSharedPreferences(ARCHIVO, Context.MODE_PRIVATE)
                 .edit()
                 .putInt(CLAVE_USUARIO, usuarioId)

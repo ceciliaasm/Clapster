@@ -5,14 +5,15 @@
     android:background="@color/background"
     android:gravity="center"
     android:orientation="horizontal">
+    <!-- Barra inferior con los iconos -->
 
     <ImageView
-        android:id="@+id/navDiario"
+        android:id="@+id/navCatalogo"
         android:layout_width="0dp"
         android:layout_height="28dp"
         android:layout_weight="1"
-        android:contentDescription="Diario"
-        android:src="@drawable/ic_diario" />
+        android:contentDescription="Catalogo"
+        android:src="@drawable/ic_catalogo" />
 
     <ImageView
         android:id="@+id/navBuscar"

@@ -12,8 +12,8 @@ import com.example.clapster.data.dao.UsuarioDao;
 import com.example.clapster.data.db.AppDatabase;
 import com.example.clapster.data.entity.Usuario;
 import com.example.clapster.util.Seguridad;
-
 import java.util.concurrent.Executors;
+import com.example.clapster.util.Sesion;
 
 public class RegistroActivity extends AppCompatActivity {
 
@@ -73,24 +73,23 @@ public class RegistroActivity extends AppCompatActivity {
                 u.usuarioFp = "";
                 u.bio = "";
                 u.web = "";
-                dao.insertar(u);
+                long id = dao.insertar(u);              // devuelve el id del usuario nuevo
+                Sesion.iniciar(this, (int) id);         // guardamos quién ha entrado
 
                 runOnUiThread(() -> {
                     mostrar("Cuenta creada");
-                    finish();
-                });
-                runOnUiThread(() -> {
                     Intent intent = new Intent(this, CatalogoActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                             | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                });
-            });
-
-        });
-    }
+                    finish();
+                });      // cierra el runOnUiThread
+            });          // cierra el hilo
+        });              // cierra el click del botón
+    }                    // cierra onCreate
 
     private void mostrar(String mensaje) {
         Toast.makeText(this, mensaje, Toast.LENGTH_SHORT).show();
     }
+
 }

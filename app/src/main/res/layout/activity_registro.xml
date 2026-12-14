@@ -36,7 +36,6 @@
         <EditText
             android:id="@+id/etUsuario"
             android:labelFor="@id/etUsuario"
-            android:text="@string/nombre_de_usuario"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -59,7 +58,6 @@
         <EditText
             android:id="@+id/etCorreo"
             android:labelFor="@id/etCorreo"
-            android:text="Correo electrónico"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -82,7 +80,6 @@
         <EditText
             android:id="@+id/etContrasena"
             android:labelFor="@id/etContrasena"
-            android:text="Contraseña"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
@@ -105,7 +102,6 @@
         <EditText
             android:id="@+id/etRepiteContrasena"
             android:labelFor="@id/etRepiteContrasena"
-            android:text="Repite la contraseña"
             android:layout_width="match_parent"
             android:layout_height="50dp"
             android:background="@color/texto1"
